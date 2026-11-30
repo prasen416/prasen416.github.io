@@ -1,206 +1,246 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Prasen Apuru's professional portfolio in software engineering, artificial intelligence, privacy research, and user-centered computing.">
-  <title>Prasen Apuru | Computer Science Portfolio</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="reports/reader.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prasen Apuru’s portfolio in software engineering, artificial intelligence, privacy research, and user-centered computing.">
+<title>Prasen Apuru | Computer Science Portfolio</title>
+<style>
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --ink:#14213d; --muted:#4a5670; --line:#cfd6e2; --accent:#0b6e6e; --accent-ink:#ffffff;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1624; --surface:#172033; --ink:#e8edf6; --muted:#a6b1c6; --line:#2a3550; --accent:#5ec9c0; --accent-ink:#0f1624;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--sans)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem}
+.skip:focus{left:0;z-index:10}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding:.8rem clamp(1rem,5vw,4rem)}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink);text-decoration:underline}
+main{max-width:70rem;margin:0 auto;padding:0 clamp(1rem,5vw,4rem)}
+section{padding:4.5rem 0 1rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,6.5vw,4.6rem);letter-spacing:-.02em;max-width:16ch}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:.5rem;max-width:24ch}
+h3{font-size:1.3rem;margin-bottom:.4rem}
+.lede{max-width:62ch;color:var(--muted);font-size:1.15rem}
+.hero{padding-top:5rem;display:grid;gap:2rem 3rem;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1fr) 18rem}}
+.hero-photo{width:100%;max-width:18rem;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);order:-1}
+@media(min-width:820px){.hero-photo{order:0}}
+.hero p{margin:1.5rem 0}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:6px;border:2px solid var(--accent);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost:hover{background:var(--surface)}
+.focus-line{margin-top:2.5rem;color:var(--muted);border-left:4px solid var(--accent);padding-left:1rem;max-width:62ch}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.75rem;margin-top:1.5rem;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.project{grid-template-columns:minmax(0,18rem) minmax(0,1fr)}}
+.project aside p{margin:.25rem 0;color:var(--muted);font-size:.95rem}
+.tools{list-style:none;padding:0;margin:.75rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.tools li{border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;color:var(--muted)}
+dl{margin:0}
+dt{font-weight:700;margin-top:.9rem}
+dt:first-child{margin-top:0}
+dd{margin:.15rem 0 0;max-width:65ch}
+.reports{list-style:none;padding:0;margin:1.5rem 0 0;border-top:1px solid var(--line)}
+.reports li{display:grid;gap:.4rem 2rem;padding:1.4rem 0;border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.reports li{grid-template-columns:minmax(0,16rem) minmax(0,1fr) auto;align-items:start}}
+.reports .meta{color:var(--muted);font-size:.95rem}
+.reports h3{margin:0;font-size:1.15rem}
+.reports p{margin:0;max-width:60ch}
+.reports .links{display:flex;flex-wrap:wrap;gap:.75rem;font-weight:600}
+.cols{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.5rem}
+.cols h3{font-size:1.1rem}
+.cols p{margin:0;color:var(--muted)}
+.timeline{list-style:none;padding:0;margin:2rem 0 0;border-left:2px solid var(--accent)}
+.timeline li{padding:0 0 1.5rem 1.25rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.timeline .when{color:var(--muted);font-size:.95rem}
+.timeline h3{font-size:1.15rem;margin:0}
+.timeline p{margin:.15rem 0 0;color:var(--muted)}
+footer{max-width:70rem;margin:4rem auto 0;padding:1.5rem clamp(1rem,5vw,4rem) 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Prasen Apuru home"><span>PA</span> Prasen Apuru</a>
-    <button class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" aria-label="Primary navigation">
-      <a href="#work">Featured work</a>
-      <a href="#reports">Reports</a>
-      <a href="#more-work">Behind the projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#connect">Connect</a>
-    </nav>
-  </header>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <a class="brand" href="#top">Prasen Apuru</a>
+  <nav aria-label="Primary">
+    <a href="#work">Featured work</a>
+    <a href="#reports">Reports</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#connect">Connect</a>
+  </nav>
+</header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Computer Science Graduate Student</p>
-        <h1>I build practical technology by starting with the problem.</h1>
-        <p class="hero-intro">I am Prasen Apuru, a Master of Engineering student at Oregon State University. My work spans computer vision, machine learning, privacy research, parallel computing, and user-centered design.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#work">Explore my work</a>
-          <a class="button secondary" href="#reports">Read project reports</a>
-          <a class="button secondary" href="documents/prasen-apuru-resume.pdf" target="_blank" rel="noopener">View resume</a>
+<main id="main">
+  <section class="hero" id="top">
+    <div>
+    <h1>I build practical technology by starting with the problem.</h1>
+    <p class="lede">I’m Prasen Apuru, a Master of Engineering student in computer science at Oregon State University. My work covers computer vision, machine learning, privacy research, parallel computing, and user-centered design.</p>
+    <p class="focus-line">Open to opportunities in software engineering, artificial intelligence, and data-focused roles.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn ghost" href="#reports">Read project reports</a>
+      <a class="btn ghost" href="documents/prasen-apuru-resume.pdf">View resume</a>
+    </div>
+    </div>
+    <img class="hero-photo" src="assets/headshot.jpg" alt="Portrait of Prasen Apuru" width="600" height="600">
+  </section>
+
+  <section id="about">
+    <h2>Technology that is dependable, understandable, and useful</h2>
+    <p class="lede">In my projects, I’ve used a computer vision model to recognize hand signs in webcam images and studied how websites describe the browser data they collect. Working in IT support at OSU KidSpirit taught me to troubleshoot alongside someone who needs to get back to their work. I want to bring both skills to a software engineering team.</p>
+  </section>
+
+  <section id="work">
+    <h2>Four projects that define my direction</h2>
+    <p class="lede">Each one is described by the problem, my approach, and what came out of it.</p>
+
+    <article class="project">
+      <aside>
+        <h3>Sign Language Detection</h3>
+        <p>Computer vision</p>
+        <ul class="tools"><li>Python</li><li>YOLOv5</li><li>OpenCV</li><li>PyTorch</li></ul>
+      </aside>
+      <dl>
+        <dt>Problem</dt><dd>Recognize hand signs from a live webcam feed in real time.</dd>
+        <dt>Approach</dt><dd>Trained a YOLOv5 model on a custom six-class dataset of 120+ annotated images, then ran it on webcam frames at 416 × 416 resolution with OpenCV.</dd>
+        <dt>Outcome</dt><dd>A real-time system that detects and labels the six signs from a webcam feed.</dd>
+      </dl>
+    </article>
+
+    <article class="project">
+      <aside>
+        <h3>Browser Fingerprinting and Privacy</h3>
+        <p>Privacy research</p>
+        <ul class="tools"><li>JShelter</li><li>FP Tracer</li><li>JSON</li><li>Research</li></ul>
+      </aside>
+      <dl>
+        <dt>Problem</dt><dd>Websites describe the browser data they collect in privacy policies, but their code may do more than the policy says.</dd>
+        <dt>Approach</dt><dd>Co-authored a study of 100 websites, observed their fingerprinting behavior with two analysis tools, and compared the results with each privacy policy’s wording.</dd>
+        <dt>Outcome</dt><dd>Helped map observed browser APIs into 15 categories and match them to privacy-policy keywords. Fingerprinting-related categories had no matching disclosure on 94 sites with JShelter and 73 sites with FP Tracer.</dd>
+      </dl>
+    </article>
+
+    <article class="project">
+      <aside>
+        <h3>IT Support at OSU KidSpirit</h3>
+        <p>Practical experience</p>
+        <ul class="tools"><li>Troubleshooting</li><li>Support</li><li>Communication</li></ul>
+      </aside>
+      <dl>
+        <dt>Problem</dt><dd>Summer program staff needed working technology and had little time to fix it.</dd>
+        <dt>Approach</dt><dd>Diagnosed each issue, tested a fix, and explained the result clearly to the person affected.</dd>
+        <dt>Outcome</dt><dd>Issues resolved quickly, with clear communication and teamwork across two summers.</dd>
+      </dl>
+    </article>
+
+    <article class="project">
+      <aside>
+        <h3>Sentiment Analysis with Machine Learning</h3>
+        <p>Natural language processing</p>
+        <ul class="tools"><li>Machine learning</li><li>NLP</li><li>Optimization</li></ul>
+      </aside>
+      <dl>
+        <dt>Problem</dt><dd>Classify movie reviews as positive or negative text.</dd>
+        <dt>Approach</dt><dd>Explored a hybrid optimization approach for a text-classification model using Amazon movie-review data.</dd>
+        <dt>Outcome</dt><dd>A working text classifier and a clearer understanding of how optimization choices affect it.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section id="reports">
+    <h2>Read the reports</h2>
+    <p class="lede">Each report is available as a PDF.</p>
+    <ul class="reports">
+      <li>
+        <div class="meta">Parallel computing · 4 pages</div>
+        <div>
+          <h3>Parallel Fourier Signal Analysis</h3>
+          <p>Found hidden periods near 25 and 70 in a noisy one-million-element signal, using MPI in C++. Throughput grew from 80.48 to 626.28 MegaSums per second between one and eight processors.</p>
         </div>
-        <ul class="quick-facts" aria-label="Profile highlights">
-          <li><strong>Python · C++ · SQL</strong><span>Core tools</span></li>
-          <li><strong>AI · Privacy · HCI</strong><span>Focus areas</span></li>
-          <li><strong>OSU</strong><span>MEng Computer Science</span></li>
-        </ul>
-      </div>
-      <div class="portrait-wrap reveal">
-        <div class="portrait-ring"><img src="assets/headshot.png" alt="Professional headshot of Prasen Apuru"></div>
-        <p>Open to opportunities in software engineering, artificial intelligence, and data-focused roles.</p>
-      </div>
-    </section>
-
-    <section class="section intro-section" aria-labelledby="about-title">
-      <div class="section-label">Introduction</div>
-      <div>
-        <h2 id="about-title">Technology that is dependable, understandable, and useful</h2>
-        <p class="large-copy">I’m a computer science graduate student at Oregon State University. In my projects, I’ve used a computer vision model to recognize hand signs in webcam images and studied how websites describe the browser data they collect. Working in IT support at OSU KidSpirit taught me how to troubleshoot with someone who needs to get back to their work. I want to bring both skills to a software engineering team.</p>
-      </div>
-    </section>
-
-    <section class="section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Featured work</p><h2 id="work-title">Four projects that define my direction</h2></div>
-        <p>Select a project to see the problem, approach, outcome, and lessons learned.</p>
-      </div>
-
-      <div class="project-grid featured-grid">
-        <article class="project-card feature-card reveal" data-project="sign-language">
-          <div class="project-visual vision-visual" role="img" aria-label="Concept illustration of computer vision detecting a hand sign">
-            <span class="scan-line"></span><span class="hand-symbol" aria-hidden="true">✋</span><span class="detect-box"></span>
-            <small>HAND DETECTION · CONCEPT ILLUSTRATION</small>
-          </div>
-          <div class="card-copy">
-            <p class="project-number">Featured project</p>
-            <h3>Sign Language Detection</h3>
-            <p>A real-time YOLOv5 system trained on a custom six-class dataset to recognize hand signs from a webcam feed.</p>
-            <ul class="tags" aria-label="Technologies"><li>Python</li><li>YOLOv5</li><li>OpenCV</li><li>PyTorch</li></ul>
-            <button class="text-button" type="button">View project details</button>
-          </div>
-        </article>
-
-        <article class="project-card feature-card reveal" data-project="privacy">
-          <div class="project-visual privacy-visual" role="img" aria-label="Research summary showing browser fingerprinting observations across 100 websites">
-            <div><strong>100</strong><span>websites studied</span></div>
-            <div class="mini-bars"><span style="--value:94%"><b>94</b><em>JShelter</em></span><span style="--value:73%"><b>73</b><em>FP Tracer</em></span></div>
-            <small>OBSERVED CATEGORIES WITHOUT MATCHING DISCLOSURES</small>
-          </div>
-          <div class="card-copy">
-            <p class="project-number">Featured research</p>
-            <h3>Browser Fingerprinting and Privacy</h3>
-            <p>A study comparing privacy-policy language with browser-fingerprinting behavior observed using two analysis tools.</p>
-            <ul class="tags" aria-label="Technologies"><li>JShelter</li><li>FP Tracer</li><li>JSON</li><li>Research</li></ul>
-            <button class="text-button" type="button">View project details</button>
-          </div>
-        </article>
-
-        <article class="project-card feature-card reveal" data-project="kidspirit">
-          <div class="project-visual support-visual" role="img" aria-label="Illustration representing IT support and troubleshooting">
-            <div class="terminal"><span>support@kidspirit</span><b>&gt; diagnose issue</b><b>&gt; test solution</b><b class="success">✓ resolved</b></div>
-          </div>
-          <div class="card-copy">
-            <p class="project-number">Practical experience</p>
-            <h3>IT Support at OSU KidSpirit</h3>
-            <p>Hands-on technology support during summer programs, combining troubleshooting with clear communication and teamwork.</p>
-            <ul class="tags" aria-label="Skills"><li>Troubleshooting</li><li>Support</li><li>Communication</li></ul>
-            <button class="text-button" type="button">View experience details</button>
-          </div>
-        </article>
-
-        <article class="project-card feature-card reveal" data-project="sentiment">
-          <div class="project-visual sentiment-visual" role="img" aria-label="Concept illustration of text sentiment classification">
-            <div class="quote-chip positive">engaging</div><div class="quote-chip neutral">predictable</div><div class="quote-chip negative">disappointing</div>
-            <div class="sentiment-scale"><span>negative</span><i></i><span>positive</span></div>
-          </div>
-          <div class="card-copy">
-            <p class="project-number">Featured project</p>
-            <h3>Sentiment Analysis with Machine Learning</h3>
-            <p>A text-classification project exploring a hybrid optimization approach on Amazon movie-review data.</p>
-            <ul class="tags" aria-label="Technologies"><li>Machine Learning</li><li>NLP</li><li>Optimization</li></ul>
-            <button class="text-button" type="button">View project details</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="reports" aria-labelledby="reports-title">
-      <div class="section-heading"><div><p class="eyebrow">Project artifacts</p><h2 id="reports-title">Read the reports</h2></div><p>Choose a title to read the complete report page by page. Each report also has a PDF copy.</p></div>
-      <div class="report-index">
-        <article><span>Parallel computing · 4 pages</span><h3><a href="reports/parallel-fourier-report/index.html">Parallel Fourier Signal Analysis</a></h3><p>A signal with two hidden periods, a parallel C++ implementation, and measurements from one to eight processes.</p><a href="documents/parallel-fourier-report.pdf">Fourier analysis PDF</a> · <a href="documents/parallel-fourier-source.cpp" download>Download C++ source</a></article>
-        <article><span>Interface design · 19 pages</span><h3><a href="reports/gharghaderi-hci-redesign/index.html">Gharghaderi Property Listing Redesign</a></h3><p>How observing one seller led our team to add a review step before publishing.</p><a href="documents/gharghaderi-hci-redesign.pdf">Gharghaderi PDF</a></article>
-        <article><span>Inclusive design · 113 pages</span><h3><a href="reports/mindbalance-design-project/index.html">MindBalance</a></h3><p>From early personas to a focus timer that draws less attention. <a href="reports/mindbalance-design-project/page-82.html">Jump to the timer redesign on page 82.</a></p><a href="documents/mindbalance-design-project.pdf">MindBalance PDF</a></article>
-        <article><span>Education research · 27 pages</span><h3><a href="reports/cs-learning-case-study/index.html">Learning Computer Science at Oregon State</a></h3><p>How six students described feedback, flexibility, and learning across course formats.</p><a href="documents/cs-learning-case-study.pdf">CS learning study PDF</a></article>
-        <article><span>Technical writing · 8 pages</span><h3><a href="reports/pipeline-parallelism-analysis/index.html">Load-Balanced Pipeline Parallelism</a></h3><p>My analysis of how a compiler can divide loop iterations among processing cores while preserving dependencies.</p><a href="documents/pipeline-parallelism-analysis.pdf">Pipeline parallelism PDF</a></article>
-      </div>
-    </section>
-    <section class="section detail-band" id="more-work" aria-labelledby="more-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Behind the projects</p><h2 id="more-title">Additional technical and research work</h2></div>
-        <p>These artifacts show how I analyze systems, evaluate evidence, collaborate, and communicate technical results.</p>
-      </div>
-
-      <div class="work-list">
-        <article class="work-row reveal">
-          <img src="assets/mpi_fourier.png" alt="Fourier sums chart with peaks near periods 25 and 70">
-          <div><p class="project-number">Parallel computing</p><h3>Parallel Fourier Signal Analysis with MPI</h3><p><strong>Problem:</strong> Find hidden periodic signals in a one-million-element noisy dataset while evaluating multicore scaling.</p><p><strong>Approach:</strong> Partitioned the signal across MPI processes, computed local Fourier sums for 100 candidate periods, and aggregated results on the master process.</p><p><strong>Outcome:</strong> Identified periods near 25 and 70 and measured throughput growth from 80.48 to 626.28 MegaSums per second between one and eight processors.</p><div class="inline-links"><a href="reports/parallel-fourier-report/index.html">Read report</a><a href="documents/parallel-fourier-source.cpp" target="_blank" rel="noopener">View C++ source</a></div></div>
-        </article>
-
-        <article class="work-row reverse reveal">
-          <img src="assets/hci_properties.png" alt="Redesigned property-management interface with listing cards and notification badges">
-          <div><p class="project-number">Human computer interaction</p><h3>Gharghaderi Property-Selling Workflow Redesign</h3><p><strong>Problem:</strong> First-time sellers encountered unclear navigation, weak error prevention, and limited feedback after submitting a property listing.</p><p><strong>Approach:</strong> Connected heuristic evaluation, user observation, interviews, and iterative prototypes to specific interface revisions.</p><p><strong>Outcome:</strong> Added clearer entry points, tooltips, required-field guidance, a review step, and visible post-submission activity.</p><div class="inline-links"><a href="reports/gharghaderi-hci-redesign/index.html">Read project report</a></div></div>
-        </article>
-
-        <article class="work-row reveal">
-          <img src="assets/mindbalance_journal.png" alt="MindBalance mobile journaling interface and interaction flow">
-          <div><p class="project-number">Inclusive design</p><h3>MindBalance Focus and Wellbeing Experience</h3><p><strong>Problem:</strong> Social-media users need support for focus and reflection without an interface that adds distraction or shame.</p><p><strong>Approach:</strong> Used personas, use cases, cognitive walkthroughs, peer feedback, and iterative mobile prototypes.</p><p><strong>Outcome:</strong> Refined navigation, instructions, timer visibility, reflection prompts, and progress feedback to support different self-regulation needs.</p><div class="inline-links"><a href="reports/mindbalance-design-project/index.html">Explore design artifact</a></div></div>
-        </article>
-
-        <article class="work-row reverse reveal">
-          <img src="assets/learning_chart.png" alt="Bar chart showing coded themes from the OSU computer science learning study">
-          <div><p class="project-number">Qualitative research</p><h3>How Teaching Modes Shape CS Learning at OSU</h3><p><strong>Problem:</strong> Understand how in-person, hybrid, and online course designs affect engagement, understanding, and learning strategies.</p><p><strong>Approach:</strong> Collaborated on six semi-structured interviews and triangulated the coded findings with eight course artifacts and two observation datasets.</p><p><strong>Outcome:</strong> Found that interaction access, instructional coherence, structure, flexibility, and self-regulation mattered more than mode alone.</p><div class="inline-links"><a href="reports/cs-learning-case-study/index.html">Read case study</a></div></div>
-        </article>
-
-        <article class="research-note reveal">
-          <div><p class="project-number">Computer architecture research</p><h3>Load-Balanced Pipeline Parallelism Analysis</h3></div>
-          <p>I analyzed a compiler-based approach to parallelizing loops with sequential dependencies. The paper strengthened my understanding of chunked execution, token synchronization, cache locality, strongly connected components, and the limits imposed by a critical pipeline stage.</p>
-          <a href="reports/pipeline-parallelism-analysis/index.html">Read analysis</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading"><div><p class="eyebrow">Skills and experience</p><h2 id="experience-title">A growing toolkit grounded in practice</h2></div></div>
-      <div class="experience-grid">
-        <div class="skill-groups reveal">
-          <div><h3>Programming</h3><p>Python, C++, SQL, MPI</p></div>
-          <div><h3>Artificial intelligence</h3><p>YOLOv5, PyTorch, OpenCV, machine learning, sentiment analysis</p></div>
-          <div><h3>Research and design</h3><p>Data analysis, dataset annotation, privacy analysis, qualitative coding, usability evaluation</p></div>
-          <div><h3>Professional strengths</h3><p>Troubleshooting, technical communication, teamwork, iterative problem-solving</p></div>
+        <div class="links"><a href="documents/parallel-fourier-report.pdf">PDF</a><a href="documents/parallel-fourier-source.cpp">C++ source</a></div>
+      </li>
+      <li>
+        <div class="meta">Interface design · 19 pages</div>
+        <div>
+          <h3>Gharghaderi Property Listing Redesign</h3>
+          <p>First-time sellers struggled with unclear navigation and little feedback. Observation and interviews led our team to add a review step before publishing, plus tooltips, required-field guidance, and visible post-submission activity.</p>
         </div>
-        <div class="timeline reveal">
-          <article><span>In progress</span><h3>Master of Engineering in Computer Science</h3><p>Oregon State University · Corvallis, Oregon</p></article>
-          <article><span>Summers 2025 and 2026</span><h3>IT Support</h3><p>OSU KidSpirit · Technology support and troubleshooting</p></article>
-          <article><span>2024</span><h3>Bachelor of Technology in Computer Science and Engineering</h3><p>Gokaraju Rangaraju Institute of Engineering and Technology · Hyderabad, India</p></article>
-          <article><span>Professional development</span><h3>Data Science Intern</h3><p>SkillDzire · Practical exposure to data science, supported by NPTEL certificates in Data Science and Python</p></article>
+        <div class="links"><a href="documents/gharghaderi-hci-redesign.pdf">PDF</a></div>
+      </li>
+      <li>
+        <div class="meta">Inclusive design · 113 pages</div>
+        <div>
+          <h3>MindBalance</h3>
+          <p>A focus and wellbeing app designed to avoid adding distraction or shame. From early personas to a focus timer that draws less attention, using cognitive walkthroughs and peer feedback.</p>
         </div>
-      </div>
-    </section>
+        <div class="links"><a href="documents/mindbalance-design-project.pdf">PDF</a></div>
+      </li>
+      <li>
+        <div class="meta">Education research · 27 pages</div>
+        <div>
+          <h3>Learning Computer Science at Oregon State</h3>
+          <p>Six interviews, eight course artifacts, and two observation datasets showed that interaction access, instructional coherence, structure, flexibility, and self-regulation mattered more than course format alone.</p>
+        </div>
+        <div class="links"><a href="documents/cs-learning-case-study.pdf">PDF</a></div>
+      </li>
+      <li>
+        <div class="meta">Technical writing · 8 pages</div>
+        <div>
+          <h3>Load-Balanced Pipeline Parallelism</h3>
+          <p>My analysis of how a compiler can divide loop iterations among processing cores while preserving dependencies, covering chunked execution, token synchronization, and cache locality.</p>
+        </div>
+        <div class="links"><a href="documents/pipeline-parallelism-analysis.pdf">PDF</a></div>
+      </li>
+    </ul>
+  </section>
 
-    <section class="connect" id="connect" aria-labelledby="connect-title">
-      <p class="eyebrow">Connect</p>
-      <h2 id="connect-title">Interested in building useful technology together?</h2>
-      <p>I am interested in software engineering, artificial intelligence, data analysis, and technical roles where I can continue learning while contributing to real projects.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="mailto:prasen007p@gmail.com">Email me</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/prasen-apuru-a1b04a259/" target="_blank" rel="noopener">LinkedIn profile</a>
-        <a class="button secondary" href="documents/prasen-apuru-resume.pdf" target="_blank" rel="noopener">Download resume</a>
-      </div>
-    </section>
-  </main>
+  <section id="experience">
+    <h2>Education and experience</h2>
+    <ul class="timeline">
+      <li><div class="when">In progress</div><h3>Master of Engineering in Computer Science</h3><p>Oregon State University, Corvallis, Oregon</p></li>
+      <li><div class="when">Summers 2025 and 2026</div><h3>IT Support</h3><p>OSU KidSpirit. Technology support and troubleshooting.</p></li>
+      <li><div class="when">2024</div><h3>Bachelor of Technology in Computer Science and Engineering</h3><p>Gokaraju Rangaraju Institute of Engineering and Technology, Hyderabad, India</p></li>
+      <li><div class="when">Lab assistant</div><h3>Scripting Language Lab Assistant</h3><p>Gokaraju Rangaraju Institute of Engineering and Technology. Supported the academic computing environment for a scripting-language lab.</p></li>
+      <li><div class="when">Professional development</div><h3>Data Science Intern</h3><p>SkillDzire. Practical exposure to data science, supported by NPTEL certificates in Data Science and Python.</p></li>
+    </ul>
+  </section>
 
-  <footer><p>© <span id="year"></span> Prasen Apuru</p><p>Designed around problems, solutions, and learning.</p></footer>
+  <section id="skills">
+    <h2>A growing toolkit grounded in practice</h2>
+    <div class="cols">
+      <div><h3>Programming</h3><p>Python, C++, SQL, MPI</p></div>
+      <div><h3>Artificial intelligence</h3><p>YOLOv5, PyTorch, OpenCV, machine learning, sentiment analysis</p></div>
+      <div><h3>Research and design</h3><p>Data analysis, dataset annotation, privacy analysis, qualitative coding, usability evaluation</p></div>
+      <div><h3>Professional strengths</h3><p>Troubleshooting, technical communication, teamwork, iterative problem-solving</p></div>
+    </div>
+  </section>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" type="button" aria-label="Close project details">Close</button>
-    <p class="eyebrow" id="dialog-kicker"></p>
-    <h2 id="dialog-title"></h2>
-    <div id="dialog-body"></div>
-  </dialog>
-  <script src="script.js"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a627d1f77c7a28b9',t:'MTc5NjAyMDQwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a627d1f77c7a28b9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  <section id="connect">
+    <h2>Interested in building useful technology together?</h2>
+    <p class="lede">I’m looking for software engineering, AI, and data roles where I can keep learning while contributing to real projects.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:prasen007p@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/prasen-apuru-a1b04a259/" target="_blank" rel="noopener">LinkedIn profile</a>
+      <a class="btn ghost" href="documents/prasen-apuru-resume.pdf">Download resume</a>
+    </div>
+  </section>
+</main>
+
+<footer>© Prasen Apuru</footer>
+</body>
 </html>
